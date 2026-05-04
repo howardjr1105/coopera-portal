@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>COOPERA | Ecosistema de Inclusión Financiera y Transformación Digital</title>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Dependencies -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "oklch(45% 0.15 250)",
+                        secondary: "oklch(55% 0.12 150)",
+                        accent: "oklch(75% 0.15 80)",
+                        surface: "oklch(100% 0 0)"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-[var(--z-header)] h-20 glass flex items-center px-6 md:px-16 justify-between">
+        <div onclick="showView('home')" class="cursor-pointer group flex items-center gap-3" aria-label="Volver al Inicio">
+            <img src="logo.png" alt="COOPERA Logo" class="h-10 w-auto group-hover:scale-105 transition-transform">
+            <span class="hidden md:block text-[10px] font-black uppercase tracking-widest text-primary opacity-60">Ecosistema de Inclusión</span>
+        </div>
+        
+        <nav class="hidden lg:flex items-center gap-6">
+            <button onclick="showView('home')" class="nav-link font-bold uppercase tracking-widest px-2 py-1" data-view="home">Inicio</button>
+            <button onclick="showView('soluciones')" class="nav-link font-bold uppercase tracking-widest px-2 py-1" data-view="soluciones">Soluciones</button>
+            <button onclick="showView('academia')" class="nav-link font-bold uppercase tracking-widest px-2 py-1" data-view="academia">Academia</button>
+            <button onclick="showView('observatorio')" class="nav-link font-bold uppercase tracking-widest px-2 py-1" data-view="observatorio">Observatorio</button>
+            <button onclick="showView('recursos')" class="nav-link font-bold uppercase tracking-widest px-2 py-1" data-view="recursos">Recursos</button>
+            <button onclick="showView('contacto')" class="nav-link font-bold uppercase tracking-widest px-2 py-1" data-view="contacto">Contacto</button>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <button onclick="showView('login')" class="bg-primary text-white px-6 py-3 rounded-xl font-bold text-xs shadow-lg hover:bg-primary-container transition-all" aria-label="Ingresar a la Sucursal Electrónica">
+                Sucursal Electrónica
+            </button>
+            <button onclick="toggleDrawer()" class="lg:hidden p-3 text-primary" aria-label="Abrir Menú"><span class="material-symbols-outlined text-2xl">menu</span></button>
+        </div>
+    </header>
+
+    <!-- Drawer Mobile -->
+    <div id="drawer-backdrop" onclick="toggleDrawer()" class="fixed inset-0 bg-black/50 z-[var(--z-drawer-backdrop)] hidden backdrop-blur-sm"></div>
+    <div id="drawer" class="fixed top-0 right-0 h-full w-72 bg-white z-[var(--z-drawer)] translate-x-full transition-transform p-8 flex flex-col">
+        <div class="flex justify-between items-center mb-12">
+            <img src="logo.png" alt="COOPERA" class="h-8 w-auto">
+            <button onclick="toggleDrawer()" class="p-2" aria-label="Cerrar Menú"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="flex flex-col gap-6 text-sm font-bold uppercase tracking-widest overflow-y-auto grow">
+            <button onclick="showView('home'); toggleDrawer()" class="text-left hover:text-primary transition-colors">Inicio</button>
+            <button onclick="showView('soluciones'); toggleDrawer()" class="text-left hover:text-primary transition-colors">Soluciones</button>
+            <button onclick="showView('academia'); toggleDrawer()" class="text-left hover:text-primary transition-colors">Academia</button>
+            <button onclick="showView('observatorio'); toggleDrawer()" class="text-left hover:text-primary transition-colors">Observatorio</button>
+            <button onclick="showView('recursos'); toggleDrawer()" class="text-left hover:text-primary transition-colors">Recursos</button>
+            <button onclick="showView('contacto'); toggleDrawer()" class="text-left hover:text-primary transition-colors">Contacto</button>
+            <hr class="border-slate-100">
+            <button onclick="showView('onboarding'); toggleDrawer()" class="text-left text-primary hover:translate-x-2 transition-transform">Iniciar Afiliación</button>
+            <button onclick="showView('login'); toggleDrawer()" class="text-left text-primary">Sucursal Electrónica</button>
+        </div>
+    </div>
+
+    <main class="min-h-screen pt-20">
+        
+        <!-- View: Home -->
+        <div id="view-home" class="view-content active">
+            <section class="p-responsive max-w-7xl mx-auto grid lg:grid-cols-2 gap-responsive items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 text-primary rounded-full text-[10px] font-black uppercase mb-6 tracking-widest">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                        ETICOPAY & COOPERA
+                    </div>
+                    <h1 class="text-[var(--h1)] font-black mb-8 leading-[1.1] tracking-tight text-slate-900">Tecnología, <span class="text-primary underline decoration-accent decoration-8 underline-offset-8">Inclusión</span> y Crecimiento.</h1>
+                    <p class="text-[var(--body-lg)] text-text-dim mb-12 max-w-xl leading-relaxed">Una plataforma de <b>ETICOPAY, S.A.</b> que integra formación, soluciones digitales y acceso a servicios cooperativos para productores, comerciantes, estudiantes, pymes y cooperativas.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="showView('onboarding')" class="bg-primary text-white px-10 py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-xl btn-glow" aria-label="Iniciar Registro Digital">Iniciar Registro Digital</button>
+                        <button onclick="showView('soluciones')" class="bg-white border-2 border-primary/20 text-primary px-10 py-5 rounded-2xl font-black hover:border-primary transition-all" aria-label="Ver Soluciones">Conocer Soluciones</button>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="relative">
+                        <div class="rounded-[2.5rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl md:rotate-2 relative z-10 border-4 md:border-8 border-white">
+                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1000" class="w-full hero-img object-cover scale-105 hover:scale-100 transition-transform duration-1000">
+                            <div class="absolute inset-0 bg-primary/5 mix-blend-multiply"></div>
+                        </div>
+                        <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-accent/20 rounded-full blur-3xl -z-0"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-primary py-10 text-center px-6 border-y border-white/10 shadow-inner">
+                <div class="max-w-4xl mx-auto">
+                    <p class="text-white/70 text-[10px] font-black uppercase tracking-[0.3em] mb-4">Compromiso Legal y Técnico</p>
+                    <p class="text-white text-lg md:text-xl font-medium leading-relaxed italic">"Servicios financieros provistos por la entidad cooperativa participante, habilitados por la infraestructura tecnológica de COOPERA."</p>
+                </div>
+            </section>
+
+            <section class="p-responsive max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="text-label text-primary mb-4 block">Respaldo Institucional</span>
+                        <h2 class="text-[var(--h2)] font-black mb-8 tracking-tighter">Un modelo de consorcio transparente y seguro</h2>
+                        <p class="text-[var(--body-lg)] text-text-dim mb-10 leading-relaxed">COOPERA nace de la alianza estratégica entre la innovación tecnológica y la solidez financiera cooperativa, asegurando que cada usuario cuente con el respaldo necesario en su camino digital.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100">
+                                <div class="flex gap-4 items-center mb-3">
+                                    <span class="material-symbols-outlined text-primary">terminal</span>
+                                    <h4 class="font-black text-sm uppercase tracking-widest text-slate-800">ETICOPAY, S.A.</h4>
+                                </div>
+                                <p class="text-xs text-text-dim leading-relaxed">Propietaria tecnológica y desarrolladora de la infraestructura digital, ERP Lite y canales de atención del ecosistema.</p>
+                            </div>
+                            <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100">
+                                <div class="flex gap-4 items-center mb-3">
+                                    <span class="material-symbols-outlined text-primary">account_balance</span>
+                                    <h4 class="font-black text-sm uppercase tracking-widest text-slate-800">Entidad Cooperativa</h4>
+                                </div>
+                                <p class="text-xs text-text-dim leading-relaxed">Responsable de los servicios financieros, custodia de fondos y originación de productos de ahorro y crédito.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="bg-primary/5 rounded-[3rem] p-8 md:p-16 border-2 border-primary/10">
+                            <div class="space-y-12">
+                                <div class="flex gap-6 items-start">
+                                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-primary shrink-0">
+                                        <span class="material-symbols-outlined">verified</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-black text-lg mb-2">Garantía de Derechos</h3>
+                                        <p class="text-sm text-text-dim leading-relaxed">Transparencia absoluta sobre costos, obligaciones y protección de datos bajo la Ley No. 787.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-6 items-start">
+                                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-primary shrink-0">
+                                        <span class="material-symbols-outlined">security</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-black text-lg mb-2">Seguridad Bancaria</h3>
+                                        <p class="text-sm text-text-dim leading-relaxed">Infraestructura técnica aislada y controles de autenticación reforzada en cada transacción.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-6 items-start">
+                                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-primary shrink-0">
+                                        <span class="material-symbols-outlined">diversity_3</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-black text-lg mb-2">Inclusión con Dignidad</h3>
+                                        <p class="text-sm text-text-dim leading-relaxed">Herramientas diseñadas para el usuario real, enfocadas en el cierre progresivo de brechas digitales.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="p-responsive max-w-7xl mx-auto">
+                <div class="text-center mb-24">
+                    <h2 class="text-[var(--h2)] font-black mb-6 tracking-tighter">Tu Ruta de Éxito</h2>
+                    <p class="text-[var(--body-lg)] text-text-dim max-w-2xl mx-auto">Soluciones personalizadas para cada perfil de nuestro ecosistema, garantizando transparencia y seguridad.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-responsive">
+                    <div onclick="showSolution('productor')" class="card-interactive rounded-[3rem] cursor-pointer group">
+                        <div class="w-16 h-16 bg-green-50 text-green-600 rounded-3xl flex items-center justify-center mb-8 group-hover:bg-green-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-4xl">agriculture</span>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4">Productor Rural</h3>
+                        <p class="text-text-dim text-sm leading-relaxed mb-8">Crédito para ciclos de cultivo, ahorro para insumos y trazabilidad desde el campo.</p>
+                        <span class="text-primary font-black flex items-center gap-2 group-hover:gap-4 transition-all">Saber más <span class="material-symbols-outlined text-sm">east</span></span>
+                    </div>
+                    <div onclick="showSolution('comerciante')" class="card-interactive rounded-[3rem] cursor-pointer group">
+                        <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-4xl">storefront</span>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4">Comerciante</h3>
+                        <p class="text-text-dim text-sm leading-relaxed mb-8">Digitalización de inventario, caja digital y acceso a capital de trabajo dinámico.</p>
+                        <span class="text-primary font-black flex items-center gap-2 group-hover:gap-4 transition-all">Saber más <span class="material-symbols-outlined text-sm">east</span></span>
+                    </div>
+                    <div onclick="showSolution('pyme')" class="card-interactive rounded-[3rem] cursor-pointer group">
+                        <div class="w-16 h-16 bg-purple-50 text-purple-600 rounded-3xl flex items-center justify-center mb-8 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-4xl">hub</span>
+                        </div>
+                        <h3 class="text-2xl font-black mb-4">B2B / Cooperativa</h3>
+                        <p class="text-text-dim text-sm leading-relaxed mb-8">Infraestructura ERP, gestión de asociados y canales digitales de marca blanca.</p>
+                        <span class="text-primary font-black flex items-center gap-2 group-hover:gap-4 transition-all">Saber más <span class="material-symbols-outlined text-sm">east</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- New Section: Academia & Social Commitment -->
+            <section class="p-responsive bg-slate-900 text-white overflow-hidden relative">
+                <div class="absolute top-0 right-0 w-full h-full opacity-10">
+                    <div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary rounded-full blur-[120px]"></div>
+                </div>
+                
+                <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-24 items-center relative z-10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 text-white rounded-full text-[10px] font-black uppercase mb-6 tracking-widest">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+                            Activo Reputacional Core
+                        </div>
+                        <h2 class="text-[var(--h2)] font-black mb-8 leading-tight tracking-tighter">Academia COOPERA: Formación para el Futuro</h2>
+                        <p class="text-lg text-white/70 mb-12 leading-relaxed">No solo somos una plataforma transaccional; somos su acompañante de crecimiento. Aprenda a ordenar su negocio, manejar crédito responsablemente y proteger sus datos con nuestros cursos gratuitos.</p>
+                        
+                        <div class="grid grid-cols-2 gap-8 mb-12">
+                            <div class="border-l-2 border-accent pl-6">
+                                <h4 class="text-3xl font-black mb-2">45%</h4>
+                                <p class="text-xs font-black uppercase tracking-widest text-white/40">Crecimiento Digital</p>
+                            </div>
+                            <div class="border-l-2 border-accent pl-6">
+                                <h4 class="text-3xl font-black mb-2">Gratis</h4>
+                                <p class="text-xs font-black uppercase tracking-widest text-white/40">Acceso a Socios</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="showView('academia')" class="bg-accent text-slate-900 px-10 py-5 rounded-2xl font-black hover:scale-105 transition-all shadow-xl">Explorar Academia Digital</button>
+                    </div>
+                    <div class="grid gap-6">
+                        <div class="bg-white/5 p-8 rounded-[2.5rem] border border-white/10 hover:bg-white/10 transition-all group">
+                            <span class="material-symbols-outlined text-accent mb-4 group-hover:scale-110 transition-transform">school</span>
+                            <h3 class="font-black text-xl mb-3">Educación Financiera</h3>
+                            <p class="text-sm text-white/50 leading-relaxed">Rutas de aprendizaje para separar finanzas personales del negocio y calcular utilidad real.</p>
+                        </div>
+                        <div class="bg-white/5 p-8 rounded-[2.5rem] border border-white/10 hover:bg-white/10 transition-all group">
+                            <span class="material-symbols-outlined text-accent mb-4 group-hover:scale-110 transition-transform">security_update_good</span>
+                            <h3 class="font-black text-xl mb-3">Ciberhigiene</h3>
+                            <p class="text-sm text-white/50 leading-relaxed">Aprenda a identificar canales oficiales y proteger sus credenciales de seguridad bancaria.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Safety Notice Banner (PDF Page 6) -->
+            <section class="py-12 bg-accent/10 border-y border-accent/20">
+                <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+                    <div class="w-14 h-14 bg-accent text-slate-900 rounded-2xl flex items-center justify-center shrink-0 shadow-lg">
+                        <span class="material-symbols-outlined text-3xl">gpp_maybe</span>
+                    </div>
+                    <div class="grow">
+                        <h4 class="text-xs font-black uppercase tracking-widest text-slate-800 mb-1">Aviso Crítico de Seguridad</h4>
+                        <p class="text-sm text-slate-600 font-medium">"Nunca solicitaremos su contraseña por llamada, mensaje o redes sociales. Ingrese únicamente desde canales oficiales y verifique el certificado de seguridad."</p>
+                    </div>
+                    <button onclick="showView('recursos')" class="text-primary font-black text-xs uppercase tracking-widest border-b-2 border-primary pb-1 hover:opacity-70 transition-opacity shrink-0">Centro de Ayuda</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- View: Soluciones -->
+        <div id="view-soluciones" class="view-content p-responsive max-w-7xl mx-auto">
+            <div class="mb-16">
+                <h1 class="text-[var(--h1)] font-black mb-6 tracking-tighter">Catálogo de Soluciones</h1>
+                <p class="text-[var(--body-lg)] text-text-dim max-w-2xl">Descubre cómo nuestra tecnología se adapta a tus necesidades específicas.</p>
+            </div>
+            <div class="flex gap-4 mb-16 overflow-x-auto hide-scrollbar pb-2">
+                <button onclick="filterSol('productor')" class="tab-btn active rounded-2xl font-black whitespace-nowrap" data-filter="productor">Productores</button>
+                <button onclick="filterSol('comerciante')" class="tab-btn rounded-2xl font-black whitespace-nowrap" data-filter="comerciante">Comerciantes</button>
+                <button onclick="filterSol('estudiante')" class="tab-btn rounded-2xl font-black whitespace-nowrap" data-filter="estudiante">Personas</button>
+                <button onclick="filterSol('cooperativa')" class="tab-btn rounded-2xl font-black whitespace-nowrap" data-filter="cooperativa">Instituciones</button>
+            </div>
+            <div id="sol-content" class="grid lg:grid-cols-2 gap-responsive items-stretch"></div>
+        </div>
+
+        <!-- View: Academia -->
+        <div id="view-academia" class="view-content p-responsive max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <span class="text-label text-primary mb-4 block">Formación y Crecimiento</span>
+                <h1 class="text-[var(--h1)] font-black mb-6 tracking-tighter">Academia COOPERA</h1>
+                <p class="text-[var(--body-lg)] text-text-dim max-w-3xl mx-auto leading-relaxed">Contenido educativo de carácter general para apoyar mejores decisiones financieras y digitales.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-responsive">
+                <div class="card-interactive rounded-[3rem] flex flex-col">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-8">
+                        <span class="material-symbols-outlined text-3xl">account_balance_wallet</span>
+                    </div>
+                    <h4 class="text-label text-primary mb-4">Ruta 01</h4>
+                    <h3 class="text-2xl font-black mb-4 leading-tight">Finanzas Básicas</h3>
+                    <p class="text-sm text-text-dim mb-10 leading-relaxed grow">Aprenda a separar el dinero personal del negocio y calcular utilidad neta.</p>
+                    <button class="text-primary font-black flex items-center gap-2 hover:gap-4 transition-all">Explorar <span class="material-symbols-outlined text-sm">east</span></button>
+                </div>
+                <div class="card-interactive rounded-[3rem] flex flex-col">
+                    <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mb-8">
+                        <span class="material-symbols-outlined text-3xl">security_update_good</span>
+                    </div>
+                    <h4 class="text-label text-primary mb-4">Ruta 02</h4>
+                    <h3 class="text-2xl font-black mb-4 leading-tight">Ciberseguridad</h3>
+                    <p class="text-sm text-text-dim mb-10 leading-relaxed grow">Protección de contraseñas e identificación de phishing y canales oficiales.</p>
+                    <button class="text-primary font-black flex items-center gap-2 hover:gap-4 transition-all">Explorar <span class="material-symbols-outlined text-sm">east</span></button>
+                </div>
+                <div class="card-interactive rounded-[3rem] flex flex-col">
+                    <div class="w-14 h-14 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mb-8">
+                        <span class="material-symbols-outlined text-3xl">diversity_3</span>
+                    </div>
+                    <h4 class="text-label text-primary mb-4">Ruta 03</h4>
+                    <h3 class="text-2xl font-black mb-4 leading-tight">Cooperativismo</h3>
+                    <p class="text-sm text-text-dim mb-10 leading-relaxed grow">Principios cooperativos fundamentales y transparencia en aportaciones.</p>
+                    <button class="text-primary font-black flex items-center gap-2 hover:gap-4 transition-all">Explorar <span class="material-symbols-outlined text-sm">east</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Observatorio -->
+        <div id="view-observatorio" class="view-content p-responsive max-w-7xl mx-auto">
+            <div class="mb-20">
+                <span class="text-label text-primary mb-4 block">Tendencias 2026</span>
+                <h1 class="text-[var(--h1)] font-black mb-6 tracking-tighter">Observatorio</h1>
+                <p class="text-[var(--body-lg)] text-text-dim max-w-2xl">Liderando la digitalización del sector cooperativo.</p>
+            </div>
+            <div class="grid md:grid-cols-12 gap-responsive">
+                <div class="md:col-span-8">
+                    <div class="group cursor-pointer overflow-hidden rounded-[3rem] bg-white border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500">
+                        <div class="h-[400px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                        <div class="p-responsive">
+                            <h3 class="text-3xl font-black mb-6 leading-tight group-hover:text-primary transition-colors">IA en Mercados Rurales</h3>
+                            <p class="text-text-dim mb-8">Optimización de inventarios y predicción de demanda para el usuario real.</p>
+                            <button class="text-primary font-black flex items-center gap-3">Leer Más <span class="material-symbols-outlined">east</span></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-4 space-y-8">
+                    <div class="p-8 bg-white rounded-[2.5rem] border shadow-sm hover:border-primary/20 transition-all">
+                        <h4 class="font-black text-xl mb-4 leading-tight">Comunicado Oficial</h4>
+                        <p class="text-sm text-text-dim mb-6">Nuevas rutas disponibles para socios activos.</p>
+                        <span class="text-label">Mayo 03</span>
+                    </div>
+                    <div class="p-8 bg-white rounded-[2.5rem] border shadow-sm hover:border-primary/20 transition-all">
+                        <h4 class="font-black text-xl mb-4 leading-tight">Reporte Trimestral</h4>
+                        <p class="text-sm text-text-dim mb-6">Crecimiento del 45% en adopción digital.</p>
+                        <span class="text-label">Abril 15</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Recursos -->
+        <div id="view-recursos" class="view-content p-responsive max-w-7xl mx-auto">
+            <div class="mb-20">
+                <span class="text-label text-primary mb-4 block">Transparencia y Autoservicio</span>
+                <h1 class="text-[var(--h1)] font-black mb-6 tracking-tighter">Centro de Recursos</h1>
+                <p class="text-[var(--body-lg)] text-text-dim max-w-3xl leading-relaxed">Acceda a la documentación legal, guías técnicas y normativas que rigen el ecosistema COOPERA.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-responsive">
+                <!-- Group: Legal & Transparency -->
+                <div class="space-y-10">
+                    <h3 class="text-label text-primary border-b-2 border-accent pb-2">Documentación Legal</h3>
+                    <div class="space-y-4">
+                        <a href="#" class="flex items-center justify-between p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-primary/30 hover:shadow-md transition-all group">
+                            <div class="flex gap-4 items-center">
+                                <span class="material-symbols-outlined text-primary/60 group-hover:text-primary transition-colors">description</span>
+                                <span class="text-sm font-bold text-slate-700">Términos y Condiciones</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sm text-slate-300">download</span>
+                        </a>
+                        <a href="#" class="flex items-center justify-between p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-primary/30 hover:shadow-md transition-all group">
+                            <div class="flex gap-4 items-center">
+                                <span class="material-symbols-outlined text-primary/60 group-hover:text-primary transition-colors">policy</span>
+                                <span class="text-sm font-bold text-slate-700">Política de Privacidad</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sm text-slate-300">download</span>
+                        </a>
+                        <a href="#" class="flex items-center justify-between p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-primary/30 hover:shadow-md transition-all group">
+                            <div class="flex gap-4 items-center">
+                                <span class="material-symbols-outlined text-primary/60 group-hover:text-primary transition-colors">history_edu</span>
+                                <span class="text-sm font-bold text-slate-700">Contrato de Afiliación</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sm text-slate-300">download</span>
+                        </a>
+                        <a href="#" class="flex items-center justify-between p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-primary/30 hover:shadow-md transition-all group">
+                            <div class="flex gap-4 items-center">
+                                <span class="material-symbols-outlined text-primary/60 group-hover:text-primary transition-colors">contract</span>
+                                <span class="text-sm font-bold text-slate-700">EULA / Licencia SaaS</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sm text-slate-300">download</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Group: User Guides & FAQs -->
+                <div class="space-y-10">
+                    <h3 class="text-label text-primary border-b-2 border-accent pb-2">Guías y Soporte</h3>
+                    <div class="space-y-4">
+                        <a href="#" class="flex items-center justify-between p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-primary/30 hover:shadow-md transition-all group">
+                            <div class="flex gap-4 items-center">
+                                <span class="material-symbols-outlined text-primary/60 group-hover:text-primary transition-colors">auto_stories</span>
+                                <span class="text-sm font-bold text-slate-700">Guía de Apertura Digital</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sm text-slate-300">visibility</span>
+                        </a>
+                        <a href="#" class="flex items-center justify-between p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-primary/30 hover:shadow-md transition-all group">
+                            <div class="flex gap-4 items-center">
+                                <span class="material-symbols-outlined text-primary/60 group-hover:text-primary transition-colors">terminal</span>
+                                <span class="text-sm font-bold text-slate-700">Manual de Sucursal</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sm text-slate-300">visibility</span>
+                        </a>
+                        <a href="#" class="flex items-center justify-between p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-primary/30 hover:shadow-md transition-all group">
+                            <div class="flex gap-4 items-center">
+                                <span class="material-symbols-outlined text-primary/60 group-hover:text-primary transition-colors">quiz</span>
+                                <span class="text-sm font-bold text-slate-700">Preguntas Frecuentes</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sm text-slate-300">chevron_right</span>
+                        </a>
+                        <a href="#" class="flex items-center justify-between p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-primary/30 hover:shadow-md transition-all group">
+                            <div class="flex gap-4 items-center">
+                                <span class="material-symbols-outlined text-primary/60 group-hover:text-primary transition-colors">payments</span>
+                                <span class="text-sm font-bold text-slate-700">Tarifario y Comisiones</span>
+                            </div>
+                            <span class="material-symbols-outlined text-sm text-slate-300">download</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Group: Regulatory Library -->
+                <div class="space-y-10">
+                    <h3 class="text-label text-primary border-b-2 border-accent pb-2">Biblioteca Regulatoria</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="#" class="p-6 bg-slate-50 rounded-2xl border border-slate-100 text-center hover:bg-white hover:border-primary/20 transition-all group">
+                            <h4 class="font-black text-xs text-primary mb-1">BCN</h4>
+                            <p class="text-[9px] text-text-dim uppercase tracking-widest leading-tight">Banco Central de Nicaragua</p>
+                        </a>
+                        <a href="#" class="p-6 bg-slate-50 rounded-2xl border border-slate-100 text-center hover:bg-white hover:border-primary/20 transition-all group">
+                            <h4 class="font-black text-xs text-primary mb-1">SIBOIF</h4>
+                            <p class="text-[9px] text-text-dim uppercase tracking-widest leading-tight">Sup. de Bancos y Otras Inst.</p>
+                        </a>
+                        <a href="#" class="p-6 bg-slate-50 rounded-2xl border border-slate-100 text-center hover:bg-white hover:border-primary/20 transition-all group">
+                            <h4 class="font-black text-xs text-primary mb-1">UAF</h4>
+                            <p class="text-[9px] text-text-dim uppercase tracking-widest leading-tight">Unidad de Análisis Financiero</p>
+                        </a>
+                        <a href="#" class="p-6 bg-slate-50 rounded-2xl border border-slate-100 text-center hover:bg-white hover:border-primary/20 transition-all group">
+                            <h4 class="font-black text-xs text-primary mb-1">INFOCOOP</h4>
+                            <p class="text-[9px] text-text-dim uppercase tracking-widest leading-tight">Fomento Cooperativo</p>
+                        </a>
+                    </div>
+                    <div class="p-6 bg-primary/5 rounded-2xl border border-primary/10">
+                        <h4 class="text-xs font-black text-primary uppercase tracking-widest mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">security</span> Seguridad
+                        </h4>
+                        <p class="text-[10px] text-slate-600 leading-relaxed">Consulte nuestros <b>Avisos de Seguridad</b> y canales oficiales para prevención de fraudes y phishing.</p>
+                        <button class="mt-4 text-[10px] font-black text-primary uppercase tracking-widest border-b border-primary/30 pb-0.5 hover:border-primary transition-all">Ver Avisos</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Center / Claims Banner -->
+            <div class="mt-24 p-8 md:p-16 bg-slate-900 rounded-[3rem] text-white flex flex-col md:flex-row items-center justify-between gap-12 overflow-hidden relative">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full blur-[100px] opacity-20 translate-x-1/2 -translate-y-1/2"></div>
+                <div class="relative z-10 max-w-xl">
+                    <h2 class="text-3xl font-black mb-6 tracking-tight">¿Necesita asistencia adicional?</h2>
+                    <p class="text-white/60 mb-0 leading-relaxed">Si tiene consultas sobre el uso de la plataforma o desea presentar un reclamo formal, nuestro equipo de soporte está a su disposición para guiarle bajo los estándares de protección al usuario.</p>
+                </div>
+                <div class="relative z-10 flex gap-4 shrink-0">
+                    <button onclick="showView('contacto')" class="bg-primary text-white px-8 py-5 rounded-2xl font-black hover:scale-105 transition-all text-sm shadow-xl">Contactar Soporte</button>
+                    <button class="bg-white/10 text-white px-8 py-5 rounded-2xl font-black hover:bg-white/20 transition-all text-sm">Canal de Reclamos</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Contacto -->
+        <div id="view-contacto" class="view-content bg-slate-50/50">
+            <section class="p-responsive max-w-7xl mx-auto grid lg:grid-cols-5 gap-16 items-start">
+                <div class="lg:col-span-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 text-primary rounded-full text-[10px] font-black uppercase mb-6 tracking-widest">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        Atención Directa
+                    </div>
+                    <h1 class="text-[var(--h1)] font-black mb-8 leading-[1.1] tracking-tight text-slate-900">¿Cómo podemos <span class="text-primary">acompañarle</span>?</h1>
+                    <p class="text-[var(--body-lg)] text-text-dim mb-12 leading-relaxed">Nuestro equipo técnico y administrativo está listo para responder sus consultas sobre el ecosistema COOPERA.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-6 items-center">
+                            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">mail</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-1">Escríbanos</h4>
+                                <p class="font-bold text-slate-700">soporte@coopera.tech</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-center">
+                            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">hub</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-1">Ecosistema</h4>
+                                <p class="font-bold text-slate-700">ETICOPAY, S.A.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <div class="bg-white contact-card shadow-2xl border border-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full translate-x-32 -translate-y-32"></div>
+                        <form onsubmit="return false;" class="relative z-10 space-y-8">
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="space-y-3">
+                                    <label class="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-4">Nombre Completo</label>
+                                    <input type="text" class="form-input" placeholder="Ej. Juan Pérez" aria-label="Nombre">
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-4">Correo Electrónico</label>
+                                    <input type="email" class="form-input" placeholder="juan@ejemplo.com" aria-label="Correo">
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <label class="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-4">Asunto de Consulta</label>
+                                <div class="relative">
+                                    <select class="form-input appearance-none pr-12" aria-label="Asunto">
+                                        <option>Consulta General sobre el Ecosistema</option>
+                                        <option>Información sobre Afiliación</option>
+                                        <option>Soporte Técnico de Sucursal</option>
+                                        <option>Academia y Formación</option>
+                                    </select>
+                                    <span class="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-primary">expand_more</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <label class="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-4">Mensaje o Requerimiento</label>
+                                <textarea class="form-input h-40 resize-none" placeholder="Describa su consulta con detalle..." aria-label="Mensaje"></textarea>
+                            </div>
+
+                            <div class="pt-4">
+                                <button class="w-full bg-primary text-white btn-pill text-sm shadow-xl hover:scale-[1.02] active:scale-95 transition-all">
+                                    Enviar Mensaje Seguro
+                                    <span class="material-symbols-outlined text-lg">shield_with_heart</span>
+                                </button>
+                                <p class="text-center text-[9px] text-text-dim mt-6 font-bold uppercase tracking-[0.2em]">Sus datos están protegidos bajo estándares de seguridad bancaria.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- View: Onboarding -->
+        <div id="view-onboarding" class="view-content flex items-center justify-center bg-slate-50/50 min-h-screen">
+            <div class="w-full max-w-4xl px-6 py-12">
+                <div class="onboard-card overflow-hidden">
+                    <div class="bg-white p-8 md:p-12 flex flex-col md:flex-row justify-between gap-8 border-b border-slate-50 items-center">
+                        <div id="step-dots" class="flex gap-3 items-center">
+                            <span class="step-dot active"></span>
+                            <span class="step-dot"></span>
+                            <span class="step-dot"></span>
+                            <span class="step-dot"></span>
+                            <span class="step-dot"></span>
+                            <span class="step-dot"></span>
+                            <span class="step-dot"></span>
+                        </div>
+                        <div class="text-right">
+                            <span id="step-label" class="text-[10px] font-black uppercase tracking-[0.2em] text-primary bg-primary/5 px-4 py-2 rounded-full">Paso 1: Perfil de Usuario</span>
+                        </div>
+                    </div>
+                    
+                    <div id="onboard-content" class="p-8 md:p-20 min-h-[500px] flex flex-col justify-center text-center bg-white">
+                        <div class="max-w-2xl mx-auto">
+                            <h2 class="text-3xl md:text-5xl font-black mb-6 tracking-tight text-slate-900 leading-[1.1]">¿Cómo desea usar <span class="text-primary">COOPERA</span>?</h2>
+                            <p class="text-[var(--body-lg)] text-text-dim mb-16">Seleccione el perfil que mejor describa sus necesidades para personalizar su experiencia.</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <button onclick="nextStep(2)" class="choice-card group text-left">
+                                    <div class="icon-box text-primary">
+                                        <span class="material-symbols-outlined text-3xl">person</span>
+                                    </div>
+                                    <h3 class="font-black text-xl mb-2">Persona Natural</h3>
+                                    <p class="text-sm text-text-dim leading-relaxed">Para ahorros, créditos personales y educación financiera.</p>
+                                </button>
+                                
+                                <button onclick="nextStep(2)" class="choice-card group text-left">
+                                    <div class="icon-box text-primary">
+                                        <span class="material-symbols-outlined text-3xl">storefront</span>
+                                    </div>
+                                    <h3 class="font-black text-xl mb-2">Comerciante / Pyme</h3>
+                                    <p class="text-sm text-text-dim leading-relaxed">Para gestión de inventario, créditos de ciclo y digitalización.</p>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Login (Secure) -->
+        <div id="view-login" class="view-content">
+            <div class="login-card text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-primary"></div>
+                
+                <div class="mb-12">
+                    <img src="logo.png" alt="COOPERA" class="h-10 mx-auto mb-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 text-primary rounded-full text-[9px] font-black uppercase tracking-widest">
+                        <span class="material-symbols-outlined text-xs">encrypted</span>
+                        Sucursal Electrónica
+                    </div>
+                </div>
+
+                <h2 class="text-3xl font-black mb-10 tracking-tight text-slate-900">Bienvenido de nuevo</h2>
+                
+                <form onsubmit="return false;" class="space-y-6 text-left">
+                    <div class="space-y-2.5">
+                        <label class="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-4">Identificación de Usuario</label>
+                        <input type="text" class="form-input" placeholder="Usuario o Correo" aria-label="Usuario">
+                    </div>
+                    <div class="space-y-2.5">
+                        <label class="text-[10px] font-black uppercase tracking-widest text-primary/60 ml-4">Clave de Seguridad</label>
+                        <input type="password" class="form-input" placeholder="••••••••" aria-label="Contraseña">
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button class="w-full bg-primary text-white btn-pill text-sm shadow-xl hover:scale-[1.02] active:scale-95 transition-all">
+                            Ingresar al Sistema
+                            <span class="material-symbols-outlined text-lg">login</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-12 pt-8 border-t border-slate-50 flex flex-col items-center gap-6">
+                    <button onclick="showView('home')" class="text-[10px] font-black uppercase tracking-widest text-text-dim hover:text-primary transition-all flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">west</span> Volver al Portal Público
+                    </button>
+                    <p class="text-[9px] font-black uppercase tracking-[0.3em] opacity-30 text-slate-500">
+                        Ambiente Transaccional Seguro • COOPERA 2026
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="main-footer" class="bg-slate-900 text-white/40 footer-compact border-t border-white/5 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-12 relative z-10">
+            <div class="col-span-2">
+                <img src="logo.png" alt="COOPERA" class="h-8 mb-8 brightness-0 invert opacity-80 hover:opacity-100 transition-opacity">
+                <p class="text-[11px] leading-relaxed max-w-sm mb-10 text-white/50">
+                    Ecosistema digital de inclusión financiera, educación y herramientas tecnológicas diseñado para transformar el sector productivo y cooperativo.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 hover:text-white transition-all"><span class="material-symbols-outlined text-sm">language</span></a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 hover:text-white transition-all"><span class="material-symbols-outlined text-sm">share</span></a>
+                </div>
+            </div>
+            
+            <div class="lg:col-start-4">
+                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-8 opacity-40">Ecosistema</h4>
+                <ul class="space-y-4 text-[11px] font-bold uppercase tracking-widest">
+                    <li><button onclick="showView('home')" class="footer-link">Inicio</button></li>
+                    <li><button onclick="showView('soluciones')" class="footer-link">Soluciones</button></li>
+                    <li><button onclick="showView('academia')" class="footer-link">Academia</button></li>
+                    <li><button onclick="showView('observatorio')" class="footer-link">Observatorio</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-8 opacity-40">Recursos</h4>
+                <ul class="space-y-4 text-[11px] font-bold uppercase tracking-widest">
+                    <li><button onclick="showView('recursos')" class="footer-link">Biblioteca</button></li>
+                    <li><button onclick="showView('recursos')" class="footer-link">Guías Técnicas</button></li>
+                    <li><button onclick="showView('recursos')" class="footer-link">Seguridad</button></li>
+                    <li><button onclick="showView('contacto')" class="footer-link">Contacto</button></li>
+                </ul>
+            </div>
+
+            <div class="col-span-1">
+                <h4 class="text-white text-[10px] font-black uppercase tracking-[0.2em] mb-8 opacity-40">Legal</h4>
+                <ul class="space-y-4 text-[11px] font-bold uppercase tracking-widest">
+                    <li><a href="#" class="footer-link">Privacidad</a></li>
+                    <li><a href="#" class="footer-link">Términos</a></li>
+                    <li><a href="#" class="footer-link">Cookies</a></li>
+                    <li><a href="#" class="footer-link">Reclamos</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto mt-24 pt-12 border-t border-white/5 text-center">
+            <p class="legal-disclaimer mb-10 font-medium">
+                "COOPERA es una plataforma tecnológica desarrollada por <b>ETICOPAY, S.A.</b> Los productos y servicios financieros son provistos por la entidad cooperativa participante y/o aliados financieros autorizados, conforme los contratos, requisitos y normativa aplicable."
+            </p>
+            <div class="flex flex-col items-center gap-4">
+                <p class="text-[9px] font-black uppercase tracking-[0.4em] opacity-20">
+                    © 2026 COOPERA & ETICOPAY, S.A. • Nicaragua
+                </p>
+                <div class="flex gap-4 items-center opacity-10 grayscale hover:opacity-40 transition-all duration-700">
+                    <span class="text-[8px] font-black">ETICOPAY CORE V4</span>
+                    <span class="w-1 h-1 rounded-full bg-white"></span>
+                    <span class="text-[8px] font-black">BCN COMPLIANT</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- External Script -->
+    <script src="script.js"></script>
+</body>
+</html>
